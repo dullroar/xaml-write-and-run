@@ -1,6 +1,6 @@
 ---
 id: 03-integrate
-status: pending
+status: done
 depends_on: [02-install]
 touches:
   - .github/workflows/plan-preflight.yml
@@ -11,9 +11,9 @@ requirements: [R1]
 agent: script
 run: python3 plans/adopt-plan-preflight/tools/child.py integrate
 gate: python3 plans/adopt-plan-preflight/tools/child.py check-integrate
-claimed_by: ""
-claimed_at: ""
-evidence: ""
+claimed_by: script cli-default
+claimed_at: "2026-12-09T14:30:12Z"
+evidence: gate passed 2026-12-09 (driver-verified)
 ---
 
 # Run the checker in CI
