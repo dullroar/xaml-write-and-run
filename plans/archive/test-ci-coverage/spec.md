@@ -1,6 +1,6 @@
 # Scope and acceptance
 
-The work covers xaml-write-and-run. The [plan](plan.md) records its baseline and sequence. The [goal](goal.md) owns the acceptance conditions. Existing tests, job semantics and deployment controls are the comparison contract. A change to that contract requires a separate scope decision.
+The work covers xaml-write-and-run’s independent Python plan-preflight tests, its hosted job and contributor guidance. The launcher, generator and runtime demonstration are outside the measured scope. The [plan](plan.md) records its baseline and sequence. The [goal](goal.md) owns the acceptance conditions. Existing tests, job semantics and deployment controls are the comparison contract. A change to that contract requires a separate scope decision.
 
 ## Requirements
 

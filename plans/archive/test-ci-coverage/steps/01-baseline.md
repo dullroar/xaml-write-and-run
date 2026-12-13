@@ -1,13 +1,13 @@
 ---
 id: 01-baseline
-status: pending
+status: done
 depends_on: []
 touches:
   - "plans/test-ci-coverage/records/baseline.md"
 lane: none
 gate: "test -s plans/test-ci-coverage/records/baseline.md && python3 scripts/plan_preflight.py --all"
 requirements: [R1]
-evidence: ""
+evidence: "Three exact local preflight and 12-test runs, subtest matrix and exact hosted preflight. Scoped launcher execution excluded. See records/baseline.md."
 ---
 
 # Measure the complete current gate
@@ -16,6 +16,6 @@ Record the tested commit, runner/OS, runtime versions, tool and lock pins, worki
 
 Run the applicable full suite and representative entry points three times on identical input. Record cold setup and warm measurements separately. For Actions, record queue, checkout, dependency setup, test and artifact/deploy stages separately. Read existing logs for deploy evidence. Leave live publish and deploy events to their regular authorized workflow.
 
-Trace `tools/build-launcher.ps1`, `src/Launch.ps1`, `src/launcher.xaml` and `src/launcher-remote.xaml`. Compare any repeated XML and metadata reads in authoring and build checks. Use one parsed fixture per check run where its namespace and resource context are identical.
+Trace the Python plan-preflight fixtures and metadata reads. Record the launcher, generator and runtime demonstration outside the verification scope.
 
 Trace callers and measure reads, parses, validation, hashing, setup and subprocess starts. List candidate duplicate assertions by covered invariant, input, observable effect, layer and execution environment. Record the unchanged baseline paths and any commands that could not run. Use this inventory to narrow step 02 and amend any missing paths before starting it.

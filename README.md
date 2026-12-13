@@ -1,5 +1,7 @@
 # xaml-write-and-run
 
+Some ideas here were taken from [Ponytail](https://github.com/DietrichGebert/ponytail) with great gratitude.
+
 A small, isolated research repo spun off from [dullroar/learn-programming-the-weird-way](https://github.com/dullroar/learn-programming-the-weird-way)'s
 "pure runtime XAML" experiment (`src/xaml/strict.xaml` there). That experiment proved that `XamlReader.Load`,
 fed nothing but a `.xaml` file and WPF's own built-in `ObjectDataProvider`/resource-dictionary machinery,
