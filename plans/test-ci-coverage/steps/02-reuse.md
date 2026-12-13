@@ -5,10 +5,6 @@ depends_on: [01-baseline]
 touches:
   - "plans/test-ci-coverage/records/assertions.md"
   - "plans/test-ci-coverage/records/reuse.md"
-  - "tools/build-launcher.ps1"
-  - "src/Launch.ps1"
-  - "src/launcher.xaml"
-  - "src/launcher-remote.xaml"
 lane: none
 gate: "test -s plans/test-ci-coverage/records/assertions.md && test -s plans/test-ci-coverage/records/reuse.md && python3 scripts/plan_preflight.py --all"
 requirements: [R2]
@@ -21,6 +17,6 @@ Use the baseline counts to pick the highest-cost repeat. Confirm the need and tr
 
 Record each duplicate group in `records/assertions.md`. Columns are old test ID and assertion, invariant or requirement IDs, fixture and boundary, retained test ID, every consuming gate, and verification evidence. Cite every retained assertion from the affected requirements or gate inventory. Compare positives and negatives. Use one owning test or shared setup only when the outcome and tested boundary match. A common prerequisite runs on the candidate before its dependent suites. A skipped, missing or failed prerequisite stops the full gate.
 
-Keep local and remote launcher paths, WPF constraints and Windows PowerShell diagnostics. Run parser and build checks on scratch data with local fixtures. Record planned manual GUI checks separately from the hosted plan-preflight job.
+Keep the Python fixtures, diagnostics and hosted plan-preflight job. Treat the launcher, generator and runtime demonstration as outside this verification.
 
 Record timings and the reason for any no-change decision. Use fixed scratch mutations to prove that removing or breaking the retained high-value assertions that cover removed work still fails for the intended reason. Preserve the pipeline contract and measure the whole gate again. Limit workflow implementation to routing changes that keep that contract and record a scoped amendment first if the current step paths do not include it.

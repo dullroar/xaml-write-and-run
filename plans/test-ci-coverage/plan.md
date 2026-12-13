@@ -2,7 +2,7 @@
 gist: "Read me when: you need to shorten the xaml-write-and-run test gate and preserve coverage."
 ---
 
-# PowerShell launcher and XAML template checks
+# Plan-preflight tests and CI
 
 Reduce repeated parsing, fixture construction and equivalent assertions where the measurements support it. Preserve the existing full test and release paths. The [goal](goal.md) specifies what must pass.
 
@@ -12,9 +12,7 @@ Default branch `main`. These entries come from the tracked tree. Confirm branch 
 
 - [.github/workflows/plan-preflight.yml](../../.github/workflows/plan-preflight.yml) runs on pull_request, push with jobs preflight. Entry points include `python3 scripts/plan_preflight.py --all`.
 
-Trace `tools/build-launcher.ps1`, `src/Launch.ps1`, `src/launcher.xaml` and `src/launcher-remote.xaml`. Compare any repeated XML and metadata reads in authoring and build checks. Use one parsed fixture per check run where its namespace and resource context are identical.
-
-Keep local and remote launcher paths, WPF constraints and Windows PowerShell diagnostics. Run parser and build checks on scratch data with local fixtures. Record planned manual GUI checks separately from the hosted plan-preflight job.
+This implementation covers the independent plan-preflight CLI, its Python test fixtures, and the existing hosted job. Measure repeated reads and parser work in those checks. The launcher, generator and executable XAML runtime are outside this verification. Record that boundary separately from the test results.
 
 ## Steps
 
