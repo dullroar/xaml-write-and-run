@@ -6,6 +6,6 @@
 
 - The full gate covers the same behavior, failure paths, assertion strength and supported environments. Every retired test or assertion maps to a retained assertion and to each requirement, check or caller it satisfies.
 - Expensive shared YAML and other metadata are read, parsed and validated once per relevant snapshot or isolated worker. Tests prove reuse, change detection and isolation. Parser validation tests may load multiple inputs by design.
-- The existing workflow events, job names and required checks, permissions, dependencies, matrix, artifact and deployment behavior still apply. Local and hosted gates execute the full applicable suite. Release and deployment retain their existing prerequisites.
+- The existing workflow events, job names and required checks, permissions, dependencies, matrix, artifact and deployment behavior still apply. Local verification runs the preflight command and full Python unittest discovery. The hosted `preflight` job runs the same preflight command. Release and deployment retain their existing prerequisites.
 - The exact current candidate has explicit successful check evidence for each required job. Report missing, stale, skipped, neutral or failed evidence distinctly and stop before merge when required evidence is absent.
 - Record same-environment before/after measurements, a coverage map and a fresh review. If profiling finds no worthwhile savings, record a measured no-change decision and keep the maintenance guidance.
