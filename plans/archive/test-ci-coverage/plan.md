@@ -10,7 +10,7 @@ Reduce repeated parsing, fixture construction and equivalent assertions where th
 
 Default branch `main`. These entries come from the tracked tree. Confirm branch protection, exact checks, timings and the complete local inventory in step 01.
 
-- [.github/workflows/plan-preflight.yml](../../.github/workflows/plan-preflight.yml) runs on pull_request, push with jobs preflight. Entry points include `python3 scripts/plan_preflight.py --all`.
+- [.github/workflows/plan-preflight.yml](../../../.github/workflows/plan-preflight.yml) runs on pull_request, push with jobs preflight. Entry points include `python3 scripts/plan_preflight.py --all`.
 
 This implementation covers the independent plan-preflight CLI, its Python test fixtures, and the existing hosted job. Measure repeated reads and parser work in those checks. The launcher, generator and executable XAML runtime are outside this verification. Record that boundary separately from the test results.
 
