@@ -23,12 +23,12 @@ trusted parser, fed attacker-influenced or self-generated XAML, doesn't just bui
 write new instructions to disk (or fetch them from a URL) and keep executing with changed behavior,
 indefinitely, using nothing but declarative markup.
 
-**Everything in this repo is a `.xaml` file or a `.ps1` script.** There is nothing to compile, no project
-file, no build step. [`src/Launch.ps1`](src/Launch.ps1) is the only host, and it's about 50 lines of plain
-PowerShell that do nothing but bootstrap WPF and call `XamlReader.Load` -- every behavior described below
-lives in the `.xaml` files, readable top to bottom as plain text. (This wasn't the starting design -- see
-["No compiled code: how this repo got here"](#no-compiled-code-how-this-repo-got-here) for why, and for two
-real bugs that turned up while removing the last of it.)
+**The demo uses XAML and PowerShell.** The checked-in demo needs no project file or compilation.
+[`src/Launch.ps1`](src/Launch.ps1) is the WPF host. The Python checks in `scripts/` and `tests/`
+validate work plans only. They do not run the demo.
+
+See ["No compiled code: how this repo got here"](#no-compiled-code-how-this-repo-got-here)
+for the original design and two bugs that surfaced when the compiled code was removed.
 
 ## What's actually in the local chain
 
